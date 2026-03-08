@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#121212">
+    <title>Novena Tracker</title>
+    <meta name="description" content="An offline tracking app for your prayers and novenas.">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://psiroki.github.io/novenas/">
+    <meta property="og:title" content="Novena Tracker">
+    <meta property="og:description" content="An offline tracking app for your prayers and novenas.">
+    <meta property="og:image" content="https://psiroki.github.io/novenas/icons/icon-512x512.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://psiroki.github.io/novenas/">
+    <meta property="twitter:title" content="Novena Tracker">
+    <meta property="twitter:description" content="An offline tracking app for your prayers and novenas.">
+    <meta property="twitter:image" content="https://psiroki.github.io/novenas/icons/icon-512x512.png">
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+
+</head>
+
+<body>
+    <header class="app-header">
+        <h1>Novenas</h1>
+        <div class="header-actions">
+            <button id="toggle-past-btn" class="icon-btn" aria-label="Toggle Past Novenas" title="Toggle Past Novenas">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+            </button>
+            <button id="add-novena-btn" class="primary-btn">+ New</button>
+        </div>
+    </header>
+
+    <main class="app-content">
+        <section id="active-novenas-container" class="novena-list">
+            <!-- Active novenas injected here -->
+        </section>
+
+        <section id="past-novenas-container" class="novena-list hidden">
+            <h2 class="section-title">Past Novenas</h2>
+            <!-- Past novenas injected here -->
+        </section>
+
+        <div id="empty-state" class="empty-state">
+            <span class="empty-icon">🕯️</span>
+            <p>No active novenas found.</p>
+            <p class="subtitle">Start a new spiritual journey today.</p>
+        </div>
+    </main>
+
+    <!-- Modal for Add/Edit -->
+    <div id="novena-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">New Novena</h2>
+                <button id="close-modal-btn" class="close-btn">&times;</button>
+            </div>
+            <form id="novena-form">
+                <input type="hidden" id="novena-id">
+
+                <div class="form-group">
+                    <label for="novena-name">Name</label>
+                    <input type="text" id="novena-name" required placeholder="e.g., St. Jude Thaddeus">
+                </div>
+
+                <div class="form-group">
+                    <label for="novena-description">Description</label>
+                    <textarea id="novena-description" rows="3" placeholder="Optional intention or prayer..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="novena-start-date">Start Date</label>
+                        <input type="date" id="novena-start-date" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="novena-days">Days</label>
+                        <input type="number" id="novena-days" required min="1" max="99" value="9">
+                    </div>
+                    <div class="form-group half">
+                        <label for="novena-time">Notification</label>
+                        <input type="time" id="novena-time" required value="08:30">
+                    </div>
+                </div>
+
+                <!-- Removed reschedule checkbox in favor of explicit date picking -->
+
+                <div class="modal-actions">
+                    <button type="button" id="delete-novena-btn" class="danger-btn hidden">Delete</button>
+                    <button type="button" id="archive-novena-btn" class="secondary-btn hidden">Archive</button>
+                    <button type="submit" class="primary-btn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Data Management Modal -->
+    <button id="data-settings-btn" class="icon-btn floating-btn" aria-label="Data Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+            </path>
+        </svg>
+    </button>
+    <div id="data-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Data Settings</h2>
+                <button id="close-data-btn" class="close-btn">&times;</button>
+            </div>
+            <div class="data-actions">
+                <button id="export-btn" class="secondary-btn w-full">Export Data (JSON)</button>
+                <div class="file-input-wrapper">
+                    <button class="secondary-btn w-full">Import Data</button>
+                    <input type="file" id="import-file" accept=".json">
+                </div>
+            </div>
+            <p class="data-info">Your data is stored securely offline on this device.</p>
+        </div>
+    </div>
+
+    <script src="app.js" defer="defer"></script>
+</body>
+
+</html>
