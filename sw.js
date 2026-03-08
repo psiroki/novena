@@ -1,10 +1,10 @@
-const CACHE_NAME = 'novena-v1';
+const CACHE_NAME = 'novena-v1.1';
 const ASSETS = [
-    '/',
-    '/index.html',
-    '/index.css',
-    '/app.js',
-    '/manifest.json'
+    './',
+    './index.html',
+    './index.css',
+    './app.js',
+    './manifest.json'
 ];
 
 // Offline Caching
